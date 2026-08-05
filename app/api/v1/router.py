@@ -7,15 +7,15 @@ other, they just define their own router.
 
 from fastapi import APIRouter
 
-from app.api.v1.endpoints import health, version
+from app.api.v1.endpoints import health, tasks, version
 
 api_router = APIRouter()
 
 api_router.include_router(health.router, tags=["health"])
 api_router.include_router(version.router, tags=["version"])
+api_router.include_router(tasks.router, prefix="/tasks", tags=["tasks"])
 
-# As you build out tasks/users/auth endpoints, wire them in here, e.g.:
-# from app.api.v1.endpoints import tasks, users, auth
-# api_router.include_router(tasks.router, prefix="/tasks", tags=["tasks"])
+# As you build out users/auth endpoints, wire them in here, e.g.:
+# from app.api.v1.endpoints import users, auth
 # api_router.include_router(users.router, prefix="/users", tags=["users"])
 # api_router.include_router(auth.router, prefix="/auth", tags=["auth"])

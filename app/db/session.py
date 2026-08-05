@@ -23,21 +23,22 @@ from app.core.config import settings
 
 engine = create_async_engine(
     str(settings.DATABASE_URL),
-    echo=settings.DEBUG,       # log SQL statements only in debug mode
-    pool_pre_ping=True,        # check connection liveness before using it from the pool
+    echo=settings.DEBUG,  # log SQL statements only in debug mode
+    pool_pre_ping=True,  # check connection liveness before using it from the pool
     future=True,
 )
 
 AsyncSessionLocal = async_sessionmaker(
     bind=engine,
     class_=AsyncSession,
-    expire_on_commit=False,    # allow accessing attributes after commit without a refetch
+    # allow accessing attributes after commit without a refetch
+    expire_on_commit=False,
     autoflush=False,
     autocommit=False,
 )
 
 
-async def get_db() -> AsyncGenerator[AsyncSession, None]:
+async def get_db() -> AsyncGenerator[AsyncSession]:
     """
     Per-request DB session dependency.
 

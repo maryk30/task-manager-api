@@ -10,6 +10,7 @@ from fastapi import FastAPI
 
 from app.api.v1.router import api_router
 from app.core.config import settings
+from app.middleware.error_handler import register_exception_handlers
 
 app = FastAPI(
     title=settings.APP_NAME,
@@ -18,9 +19,12 @@ app = FastAPI(
     debug=settings.DEBUG,
 )
 
+register_exception_handlers(app)
 app.include_router(api_router, prefix="/api/v1")
 
 
 @app.get("/")
 async def root() -> dict[str, str]:
-    return {"message": f"{settings.APP_NAME} is running. See /docs for API documentation."}
+    return {
+        "message": f"{settings.APP_NAME} is running. See /docs for API documentation."
+    }

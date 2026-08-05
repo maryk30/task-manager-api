@@ -51,6 +51,11 @@ select = [
     "B",
     "UP"
 ]
+# B008: FastAPI's Depends()/Query()/Body() are meant to be called as
+# argument defaults - that's how the framework builds its dependency
+# graph. There's no alternative form, so this rule is a false positive
+# for any FastAPI codebase.
+ignore = ["B008"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

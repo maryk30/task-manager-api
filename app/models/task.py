@@ -35,6 +35,14 @@ class TaskPriority(StrEnum):
 class Task(Base):
     __tablename__ = "tasks"
 
+    # Without this, server-generated columns (updated_at's onupdate)
+    # aren't re-fetched until something next accesses the attribute -
+    # under AsyncSession that lazy fetch happens outside any awaited
+    # context and raises MissingGreenlet. eager_defaults forces
+    # SQLAlchemy to fetch them via RETURNING inside the awaited
+    # flush/commit itself, for both inserts and updates.
+    __mapper_args__ = {"eager_defaults": True}
+
     # Generated in Python (uuid.uuid4) before insert, not by Postgres -
     # simpler than a server-side default, no DB extension required.
     id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)

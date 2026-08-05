@@ -9,4 +9,4 @@ has no business translating.
 
 
 class AppError(Exception):
-    pass
+    status_code: int = 500

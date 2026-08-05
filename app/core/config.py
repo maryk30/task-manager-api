@@ -10,6 +10,7 @@ Why this file exists (separate from everything else):
 """
 
 from functools import lru_cache
+
 from pydantic import PostgresDsn, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
