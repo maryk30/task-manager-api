@@ -1,11 +1,16 @@
-FROM python:3.12-slim
+FROM python:3.13-slim
 
 WORKDIR /code
 
 # Install deps first (separate layer) so Docker's build cache is reused
 # on every rebuild where only application code changed, not dependencies.
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+# pip needs *some* app/ directory to satisfy pyproject.toml's
+# packages = ["app"] before it will install - stub it here, then
+# overwrite with the real source. This keeps the layer's cache key tied
+# to pyproject.toml alone, so editing application code won't bust it.
+COPY pyproject.toml .
+RUN mkdir app && touch app/__init__.py && \
+    pip install --no-cache-dir -e .
 
 COPY ./app ./app
 

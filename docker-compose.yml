@@ -29,6 +29,7 @@ services:
         condition: service_healthy
     volumes:
       - ./app:/code/app   # live-reload friendly bind mount for dev
+      - ./alembic.ini:/code/alembic.ini   # so `docker compose exec api alembic ...` works
 
 volumes:
   pgdata:
